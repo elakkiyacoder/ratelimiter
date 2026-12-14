@@ -39,7 +39,6 @@ public class SlidingWindowCounterLimiter implements RateLimiter {
             long now = clock.getAsLong();
             long currentStart = now - (now % windowMs);
 
-            // roll the window forward if needed
             if (currentStart != w.start) {
                 w.prev = (currentStart - w.start == windowMs) ? w.curr : 0; // gap of 2+ windows => prev is empty
                 w.curr = 0;
