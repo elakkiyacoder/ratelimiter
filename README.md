@@ -102,10 +102,10 @@ _To be filled in with measured results (throughput, p99 latency, over-admission 
 ## Roadmap
 
 - [x] Project setup
-- [ ] `RateLimiter` interface and result type
-- [ ] In-memory token bucket
-- [ ] Sliding window counter
-- [ ] HTTP filter with 429 and headers
+- [x] `RateLimiter` interface and result type
+- [x] In-memory token bucket
+- [x] Sliding window counter
+- [x] HTTP filter with 429 and headers
 - [ ] Redis + Lua implementations
 - [ ] Race condition test (naive vs. Lua)
 - [ ] Per-key rule configuration
