@@ -3,7 +3,7 @@ Distributed rate limiter in Java and Spring Boot. Redis + Lua for atomic token b
 
 # Distributed Rate Limiter
 
-A distributed rate limiter built with **Java 21, Spring Boot, and Redis**. It enforces request limits consistently across multiple application instances using atomic Lua scripts, and it keeps working when Redis fails.
+A distributed rate limiter built with **Java 25, Spring Boot, and Redis**. It enforces request limits consistently across multiple application instances using atomic Lua scripts, and it keeps working when Redis fails.
 
 > **Status:** In development. See the [roadmap](#roadmap) for what's done.
 
@@ -43,7 +43,7 @@ _A proper diagram will go here (draw.io or Excalidraw export)._
 
 | Purpose | Tool |
 |---|---|
-| Language / framework | Java 21, Spring Boot 3.x, Maven |
+| Language / framework | Java 25, Spring Boot 4.x, Maven |
 | Shared state | Redis 7 (Lettuce client) |
 | Atomic operations | Redis Lua scripts |
 | Resilience | Resilience4j |
@@ -54,7 +54,7 @@ _A proper diagram will go here (draw.io or Excalidraw export)._
 ## Getting started
 
 ### Prerequisites
-- JDK 21
+- JDK 25
 - Docker
 
 ### Run locally
@@ -95,10 +95,6 @@ See [DESIGN.md](DESIGN.md) for algorithm tradeoffs, fail-open vs. fail-closed, a
 
 Includes unit tests, concurrency tests, and Testcontainers integration tests against a real Redis.
 
-## Benchmarks
-
-_To be filled in with measured results (throughput, p99 latency, over-admission rate), including the test setup and how to reproduce it._
-
 ## Roadmap
 
 - [x] Project setup
@@ -106,7 +102,7 @@ _To be filled in with measured results (throughput, p99 latency, over-admission 
 - [x] In-memory token bucket
 - [x] Sliding window counter
 - [x] HTTP filter with 429 and headers
-- [ ] Redis + Lua implementations
+- [x] Redis + Lua implementations
 - [ ] Race condition test (naive vs. Lua)
 - [ ] Per-key rule configuration
 - [ ] Fail-open / fail-closed, circuit breaker, local fallback
